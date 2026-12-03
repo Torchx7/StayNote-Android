@@ -1,0 +1,13 @@
+  {
+    "supabase": {
+    "url": "https://ymojpmvjqkklgzgoxtwr.supabase.co",
+    "key": "S6Ww4F8nxQhcSsJV_686oA_d7tcOfuh"
+  },
+  "firebase": {
+    "apiKey": "S6Ww4F8nxQhcSsJV_686oA_d7tcOfuh",
+    "projectId": "staynote-ce26b"
+  },
+  "update": {
+    "repo": "Torchx7/staynote-android"
+  }
+}

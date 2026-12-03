@@ -1,0 +1,53 @@
+name: Build StayNote APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, master]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Set up Android tools
+        uses: android-actions/setup-android@v3
+
+      - name: Install Android platform
+        run: sdkmanager --install "platforms;android-35" "build-tools;35.0.0"
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.10.2"
+
+      - name: Build the APK
+        run: gradle --no-daemon assembleRelease -Pvc=${{ github.run_number }}
+
+      - name: Name the file
+        run: cp app/build/outputs/apk/release/app-release.apk StayNote.apk
+
+      - name: Keep a copy on the run page
+        uses: actions/upload-artifact@v4
+        with:
+          name: StayNote-APK
+          path: StayNote.apk
+          if-no-files-found: error
+
+      - name: Publish a release (this is what the in-app update button checks)
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ github.run_number }}
+          name: StayNote ${{ github.run_number }}
+          files: StayNote.apk

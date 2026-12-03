@@ -1,0 +1,14 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // A shared note can only be opened by someone who knows its long code.
+    // Nobody can list or browse all shared notes.
+    match /shared/{code} {
+      allow get, create, update, delete: if code.size() >= 10;
+      allow list: if false;
+      match /att/{id} {
+        allow read, write: if code.size() >= 10;
+      }
+    }
+  }
+}
